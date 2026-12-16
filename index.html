@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6f1d12">
+<link rel="icon" href="favicon.png" type="image/png">
+<title>Shree Annapurna Mata Mandir</title>
+<style>
+:root{--maroon:#641b16;--deep:#35100e;--saffron:#e98b24;--gold:#f6d78a;--cream:#fff6e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fff8e9;background:#2d0e0b}
+header{position:sticky;top:0;z-index:5;background:#3b100eeF;backdrop-filter:blur(12px);border-bottom:1px solid #dba64a55}
+nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:bold;color:var(--gold);font-size:15px}.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;object-fit:cover;background:#6b2018;display:block}
+nav a{color:#ffedc7;text-decoration:none;font:13px Arial,sans-serif;margin-left:15px}nav a:hover{color:var(--gold)}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:75px 20px 85px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#9a3c1c 0%,#5c1b14 43%,#2d0e0b 100%)}
+.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #f6d78a33;border-radius:50%;top:70px;animation:rotate 40s linear infinite}.hero:after{width:440px;height:440px;animation-direction:reverse}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.mataji-photo{display:block;width:min(280px,72vw);max-height:430px;object-fit:cover;object-position:top;border:3px solid #f6d78a;border-radius:180px 180px 24px 24px;margin:0 auto 24px;box-shadow:0 0 0 8px #f6d78a22,0 18px 55px #160504aa}
+.gallery{background:#fff4df;color:#4a1a13;text-align:center}.gallery .section-title{color:#74251a}.gallery img{width:min(360px,90%);max-height:650px;object-fit:contain;border:5px solid #d7a64e;border-radius:18px;box-shadow:0 15px 35px #5b1b1425;background:#2d0e0b}.darshan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:28px}.darshan-grid img{width:100%;height:520px;object-fit:cover;object-position:top}.gallery p{color:#704638}
+.om{font-size:52px;color:var(--gold);text-shadow:0 0 25px #ffc65b88;margin-bottom:14px}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#f6d78a;font:12px Arial,sans-serif}
+h1{font-size:clamp(36px,8vw,66px);line-height:1.12;margin:18px 0;color:#fff0c8;text-shadow:0 4px 18px #230806}
+.subtitle{font-size:19px;color:#f6d9ad;line-height:1.7;max-width:620px;margin:0 auto 28px}
+.btn{display:inline-block;padding:13px 22px;margin:6px;border-radius:30px;text-decoration:none;font: bold 14px Arial,sans-serif;transition:.25s}
+.primary{background:linear-gradient(120deg,#f4cf78,#e99a32);color:#43120e;box-shadow:0 7px 22px #18060466}.secondary{border:1px solid #f3d28a;color:#ffebc1}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+section{padding:70px 20px}.wrap{max-width:1000px;margin:auto}.section-title{text-align:center;color:var(--gold);font-size:34px;margin:0 0 12px}.section-lead{text-align:center;color:#e9c9a1;line-height:1.7;margin:0 auto 35px;max-width:650px}
+.about{background:#fff4df;color:#4a1a13}.about .section-title{color:#74251a}.about .section-lead{color:#704638}
+.about-card{max-width:790px;margin:auto;padding:28px;border:1px solid #d7a64e;border-radius:18px;background:#fffaf0;box-shadow:0 12px 35px #5b1b1420;text-align:center;line-height:1.9;font-size:17px}
+.symbol{font-size:35px;color:#a84a1d;margin-bottom:8px}
+.social{background:linear-gradient(150deg,#3a100d,#5b1b13)}.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:760px;margin:auto}
+.social-card{padding:22px;border:1px solid #d9a34e66;border-radius:16px;background:#ffffff0b;text-decoration:none;color:#fff1d2;display:flex;align-items:center;gap:15px;transition:.25s}
+.social-card:hover{transform:translateY(-4px);background:#ffffff17;border-color:var(--gold)}
+.social-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#8b351d;color:#ffdf9a;font:bold 19px Arial,sans-serif}
+.social-card strong{display:block;font-size:18px}.social-card small{display:block;color:#e6bd8d;margin-top:5px;font:12px Arial,sans-serif}
+.social-card.disabled{opacity:.55;cursor:not-allowed}
+footer{text-align:center;padding:28px 15px;color:#dcb98e;background:#210907;font:13px Arial,sans-serif}
+footer span{color:#f3ce7c}
+@media(max-width:800px){.darshan-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}.darshan-grid img{height:auto;max-height:640px;object-fit:contain}}
+@media(max-width:600px){nav{align-items:flex-start}.brand{font-size:12px}.brand-mark{width:34px;height:34px}nav .links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}nav a{margin:0;font-size:11px}.hero{min-height:590px}.social-grid{grid-template-columns:1fr}section{padding:55px 17px}.about-card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="brand"><img class="brand-mark" src="logo.png" alt="Annapurna Mata Mandir logo"><span>SHREE ANNAPURNA MATA MANDIR</span></div>
+  <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#gallery">Darshan</a><a href="#connect">Connect</a></div>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+  <img class="mataji-photo" src="1000193015.jpg" alt="Shree Annapurna Mataji darshan"><div class="om">ॐ</div><div class="eyebrow">જય માં અન્નપૂર્ણા</div>
+  <h1>શ્રી અન્નપૂર્ણા માતા મંદિર</h1>
+  <p class="subtitle">શ્રદ્ધા • ભક્તિ • સેવા<br>May Maa Annapurna bless every home with peace, happiness and abundance.</p>
+  <a class="btn primary" href="#connect">Connect With Us</a>
+  <a class="btn secondary" href="#about">Discover Our Mandir</a>
+</div></section>
+<section class="about" id="about"><div class="wrap">
+  <div class="symbol">🪔</div><h2 class="section-title">માતાજીના ચરણોમાં સ્વાગત છે</h2>
+  <p class="section-lead">Welcome to the devotional home of Maa Annapurna.</p>
+  <div class="about-card">
+    <p>માતા અન્નપૂર્ણા સૌના જીવનમાં અન્ન, સમૃદ્ધિ, સુખ અને શાંતિ વરસાવે તેવી પ્રાર્થના.</p>
+    <p>Join our devotional community for mandir updates, vrat mahotsav information, bhajans and spiritual celebrations.</p>
+    <p><strong>જય માં અન્નપૂર્ણા 🙏</strong></p>
+  </div>
+</div></section>
+<section class="gallery" id="gallery"><div class="wrap"><h2 class="section-title">માતાજીના ભવ્ય દર્શન</h2><p>Grand Darshan of Maa Annapurna</p><div class="darshan-grid"><img src="1000193015.jpg" alt="Maa Annapurna idol adorned in traditional green and gold attire"><img src="darshan-2.jpg" alt="Maa Annapurna in green and yellow silk with starry backdrop"><img src="darshan-3.jpg" alt="Maa Annapurna close-up darshan with gold crown and purple halo"></div></div></section>
+<section class="social" id="connect"><div class="wrap">
+  <h2 class="section-title">Stay Connected</h2>
+  <p class="section-lead">Follow, watch and join our devotional community on social media.</p>
+  <div class="social-grid">
+    <a class="social-card" href="https://chat.whatsapp.com/CdlhIWLmetJA1I9EkLYVlb?s=cl&p=a&iam=2" target="_blank" rel="noopener"><div class="social-icon">WA</div><div><strong>WhatsApp</strong><small>Join our devotional group</small></div></a>
+    <a class="social-card" href="https://www.instagram.com/raipurannapurnamandir?fqnt=Y3pkb2xlYWl5bDN3" target="_blank" rel="noopener"><div class="social-icon">IG</div><div><strong>Instagram</strong><small>Photos, updates & moments</small></div></a>
+    <a class="social-card" href="https://youtube.com/@shreeannapurnavratmahotsav3692?si=Tviq9aM_3Vs2fbTS" target="_blank" rel="noopener"><div class="social-icon">▶</div><div><strong>YouTube</strong><small>Watch devotional videos</small></div></a>
+    <a class="social-card" href="https://www.facebook.com/share/1ADyGfJmva/" target="_blank" rel="noopener"><div class="social-icon">f</div><div><strong>Facebook</strong><small>Visit our Facebook page</small></div></a>
+  </div>
+</div></section>
+</main>
+<footer>Made with devotion <span>ॐ जय માં અન્નપૂર્ણા 🙏</span><br><br>© <span id="year"></span> Shree Annapurna Mata Mandir</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
