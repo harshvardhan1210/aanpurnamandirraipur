@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -318,6 +317,14 @@ footer {
 
 footer span {color:#f3ce7c}
 
+
+.video-section {background:#fff4df;color:#4a1a13;text-align:center}
+.video-section .section-title {color:#74251a}
+.video-section .section-lead {color:#704638}
+.video-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.mini-video {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:4px solid #d7a64e;border-radius:16px;background:#2d0e0b;box-shadow:0 12px 28px #5b1b1425}
+@media(max-width:800px) {.video-grid {grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+
 @media(max-width:800px) {
   .darshan-grid {
     grid-template-columns:1fr;
@@ -370,6 +377,8 @@ footer span {color:#f3ce7c}
     <a href="#about">About</a>
     <a href="#gallery">Darshan</a>
     <a href="#connect">Connect</a>
+    <a href="#videos">Videos</a>
+    <a href="#gallery">Photos</a>
   </div>
 </nav>
 </header>
@@ -378,12 +387,7 @@ footer span {color:#f3ce7c}
 
 <section class="hero" id="home">
 <div class="hero-inner">
-
-  <img class="mataji-photo"
-       src="maa2.jpg.jpg"
-       alt="Shree Annapurna Mataji darshan">
-
-  <div class="om">ॐ</div>
+<div class="om">ॐ</div>
   <div class="eyebrow">જય માં અન્નપૂર્ણા</div>
 
   <h1>શ્રી અન્નપૂર્ણા માતા મંદિર</h1>
@@ -433,33 +437,6 @@ footer span {color:#f3ce7c}
     <p><strong>જય માં અન્નપૂર્ણા 🙏</strong></p>
   </div>
 
-</div>
-</section>
-
-<section class="gallery" id="gallery">
-<div class="wrap">
-
-  <h2 class="section-title">
-    માતાજીના ભવ્ય દર્શન
-  </h2>
-
-  <p>Grand Darshan of Maa Annapurna</p>
-
-  <div class="darshan-grid">
-
-    <img src="maa1.jpg"
-         alt="Maa Annapurna darshan with decorative backdrop">
-
-    <img src="maa2.jpg.jpg"
-         alt="Maa Annapurna darshan with orange backdrop">
-
-    <img src="maa3.jpg"
-         alt="Maa Annapurna darshan in ornate maroon shrine">
-
-    <img src="maa4.jpg"
-         alt="Maa Annapurna darshan in green and yellow attire">
-
-  </div>
 </div>
 </section>
 
@@ -519,6 +496,47 @@ footer span {color:#f3ce7c}
 </div>
 </section>
 
+
+<section class="video-section" id="videos">
+  <div class="wrap">
+    <h2 class="section-title">ભક્તિમય વિડિઓઝ</h2>
+    <p class="section-lead">Devotional moments from Shree Annapurna Mata Mandir</p>
+    <div class="video-grid">
+      <video class="mini-video" src="Video-30298.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Temple devotional video 1"></video>
+      <video class="mini-video" src="Video-52871.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Temple devotional video 2"></video>
+      <video class="mini-video" src="Video-84493.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Temple devotional video 3"></video>
+      <video class="mini-video" src="Video-85971.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Temple devotional video 4"></video>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+<div class="wrap">
+
+  <h2 class="section-title">
+    માતાજીના ભવ્ય દર્શન
+  </h2>
+
+  <p>Grand Darshan of Maa Annapurna</p>
+
+  <div class="darshan-grid">
+
+    <img src="maa1.jpg"
+         alt="Maa Annapurna darshan with decorative backdrop">
+
+    <img src="maa2.jpg.jpg"
+         alt="Maa Annapurna darshan with orange backdrop">
+
+    <img src="maa3.jpg"
+         alt="Maa Annapurna darshan in ornate maroon shrine">
+
+    <img src="maa4.jpg"
+         alt="Maa Annapurna darshan in green and yellow attire">
+
+  </div>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -531,6 +549,20 @@ Made with devotion
 <script>
 document.getElementById('year').textContent =
   new Date().getFullYear();
+
+  const miniVideos = document.querySelectorAll('.mini-video');
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  miniVideos.forEach((video) => videoObserver.observe(video));
+
 </script>
 
 </body>
