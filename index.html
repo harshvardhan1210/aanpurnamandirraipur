@@ -358,6 +358,31 @@ footer span {color:#f3ce7c}
   section {padding:55px 17px}
   .about-card {padding:22px 18px}
 }
+
+/* Visit Our Mandir location card */
+.location-section { padding: 56px 20px; background: #fff8ed; text-align: center; }
+.location-card { max-width: 720px; margin: 24px auto 0; padding: 28px; border-radius: 18px;
+  background: #fff; border: 1px solid #ead8bd; box-shadow: 0 8px 24px rgba(70, 30, 15, .08); }
+.location-pin { font-size: 38px; margin-bottom: 10px; }
+.location-card p { font-size: 18px; line-height: 1.6; }
+.location-link { display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 14px 24px; margin-top: 12px; border-radius: 12px;
+  background: #7b241c; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; }
+.location-link:focus-visible { outline: 4px solid #d49a32; outline-offset: 4px; }
+
+
+/* Live announcements and uploaded photos */
+.live-section { background:#fff4df; color:#4a1a13; }
+.live-section .section-title { color:#74251a; }
+.live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+.live-card { background:#fffaf0; border:1px solid #d7a64e; border-radius:15px; padding:18px; text-align:left; box-shadow:0 8px 20px #5b1b1415; }
+.live-card h3 { color:#74251a; margin:0 0 9px; }
+.live-card p { color:#704638; line-height:1.65; white-space:pre-wrap; }
+.live-card img { width:100%; max-height:320px; object-fit:cover; border-radius:10px; }
+.live-date { color:#9a6b39; font:12px Arial,sans-serif; margin-top:10px; }
+.live-status { text-align:center; color:#704638; }
+@media(max-width:600px) { .live-grid { grid-template-columns:1fr; } }
+
 </style>
 </head>
 
@@ -376,7 +401,7 @@ footer span {color:#f3ce7c}
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#gallery">Darshan</a>
-    <a href="#connect">Connect</a>
+    <a href="#announcements">Updates</a>\n    <a href="#connect">Connect</a>
     <a href="#videos">Videos</a>
     <a href="#gallery">Photos</a>
   </div>
@@ -440,6 +465,23 @@ footer span {color:#f3ce7c}
 </div>
 </section>
 
+
+<section class="location-section" id="visit">
+  <div class="wrap">
+    <h2 class="section-title">મંદિરે પધારો</h2>
+    <p class="section-lead">Visit Shree Annapurna Mata Mandir, Raipur</p>
+    <div class="location-card">
+      <div class="location-pin" aria-hidden="true">📍</div>
+      <h3>Find Our Mandir</h3>
+      <p>Open the temple location in Google Maps and get directions for your visit.</p>
+      <a class="location-link" href="https://maps.app.goo.gl/gRKsWrcJRHWWm6cPA?g_st=ac" target="_blank" rel="noopener noreferrer"
+         aria-label="Get directions to Shree Annapurna Mata Mandir on Google Maps">
+        📍 Get Directions on Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="social" id="connect">
 <div class="wrap">
 
@@ -496,6 +538,15 @@ footer span {color:#f3ce7c}
 </div>
 </section>
 
+
+
+<section class="live-section" id="announcements">
+  <div class="wrap">
+    <h2 class="section-title">મંદિરની જાહેરાતો</h2>
+    <p class="section-lead">Latest announcements and important updates from our mandir</p>
+    <div id="announcementList" class="live-grid"><p class="live-status">Loading announcements...</p></div>
+  </div>
+</section>
 
 <section class="video-section" id="videos">
   <div class="wrap">
@@ -562,6 +613,109 @@ document.getElementById('year').textContent =
     });
   }, { threshold: 0.35 });
   miniVideos.forEach((video) => videoObserver.observe(video));
+
+
+  // LIVE ANNOUNCEMENTS AND PHOTOS
+  // Replace this value once with the published Google Sheets CSV URL.
+  const GOOGLE_SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_LINK_HERE";
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], value = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (c === '"' && quoted && next === '"') { value += '"'; i++; }
+      else if (c === '"') quoted = !quoted;
+      else if (c === ',' && !quoted) { row.push(value); value = ""; }
+      else if ((c === '\n' || c === '\r') && !quoted) {
+        if (c === '\r' && next === '\n') i++;
+        row.push(value); rows.push(row); row = []; value = "";
+      } else value += c;
+    }
+    if (value.length || row.length) { row.push(value); rows.push(row); }
+    return rows;
+  }
+
+  function showLiveMessage(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<p class="live-status"></p>', el.firstChild.textContent = message;
+  }
+
+  async function loadTempleUpdates() {
+    const announcements = document.getElementById("announcementList");
+    const photos = document.getElementById("uploadedPhotoList");
+
+    if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes("PASTE_YOUR_")) {
+      showLiveMessage("announcementList", "Announcements will appear here after connecting the Google Sheet.");
+      showLiveMessage("uploadedPhotoList", "New uploaded photos will appear here after connecting the Google Sheet.");
+      return;
+    }
+
+    try {
+      const response = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Could not load the updates sheet.");
+      const rows = parseCSV(await response.text());
+      if (!rows.length) throw new Error("The updates sheet is empty.");
+
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const entries = rows.slice(1).filter(r => r.some(v => v.trim())).map(r => {
+        const item = {};
+        headers.forEach((h, i) => item[h] = (r[i] || "").trim());
+        return item;
+      }).filter(item => !["no", "false", "0"].includes((item.visible || "yes").toLowerCase()));
+
+      const announcementItems = entries.filter(x => (x.type || "").toLowerCase() === "announcement");
+      const photoItems = entries.filter(x => (x.type || "").toLowerCase() === "photo");
+
+      announcements.replaceChildren();
+      if (!announcementItems.length) {
+        showLiveMessage("announcementList", "No announcements at the moment.");
+      } else {
+        announcementItems.reverse().forEach(item => {
+          const card = document.createElement("article");
+          card.className = "live-card";
+          const title = document.createElement("h3");
+          title.textContent = item.title || "Mandir Announcement";
+          const content = document.createElement("p");
+          content.textContent = item.content || "";
+          card.append(title, content);
+          if (item.date) {
+            const date = document.createElement("div");
+            date.className = "live-date";
+            date.textContent = item.date;
+            card.append(date);
+          }
+          announcements.append(card);
+        });
+      }
+
+      photos.replaceChildren();
+      if (!photoItems.length) {
+        showLiveMessage("uploadedPhotoList", "No new photos have been uploaded yet.");
+      } else {
+        photoItems.reverse().forEach(item => {
+          if (!item.image_url) return;
+          const card = document.createElement("article");
+          card.className = "live-card";
+          const img = document.createElement("img");
+          img.src = item.image_url;
+          img.alt = item.title || "Mandir photo";
+          img.loading = "lazy";
+          const caption = document.createElement("h3");
+          caption.textContent = item.title || "Mandir Photo";
+          card.append(img, caption);
+          photos.append(card);
+        });
+        if (!photos.children.length) showLiveMessage("uploadedPhotoList", "No photo links are available yet.");
+      }
+    } catch (error) {
+      showLiveMessage("announcementList", "Updates could not be loaded. Please check the published Google Sheet link.");
+      showLiveMessage("uploadedPhotoList", "Photos could not be loaded. Please check the published Google Sheet link.");
+      console.error(error);
+    }
+  }
+
+  loadTempleUpdates();
 
 </script>
 
