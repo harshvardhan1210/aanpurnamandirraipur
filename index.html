@@ -378,7 +378,7 @@ footer span {color:#f3ce7c}
 .live-card { background:#fffaf0; border:1px solid #d7a64e; border-radius:15px; padding:18px; text-align:left; box-shadow:0 8px 20px #5b1b1415; }
 .live-card h3 { color:#74251a; margin:0 0 9px; }
 .live-card p { color:#704638; line-height:1.65; white-space:pre-wrap; }
-.live-card img { width:100%; max-height:320px; object-fit:cover; border-radius:10px; }
+.live-card img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; object-position:center; border-radius:10px; background:#f3e5ce; }
 .live-date { color:#9a6b39; font:12px Arial,sans-serif; margin-top:10px; }
 .live-status { text-align:center; color:#704638; }
 @media(max-width:600px) { .live-grid { grid-template-columns:1fr; } }
@@ -628,7 +628,7 @@ document.getElementById('year').textContent =
 
   // LIVE ANNOUNCEMENTS AND PHOTOS
   // Replace this with your deployed Apps Script Web App URL.
-  const TEMPLE_API_URL = "https://script.google.com/macros/s/AKfycbwgFsDe4GYtjTyLj6Kwpq7WGFNeDiq9pTIW9l-FEkw4wIUlTpYFiZzPWUPu3LJId9sy/exec";
+  const TEMPLE_API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
   function showLiveMessage(id, message) {
     const el = document.getElementById(id);
