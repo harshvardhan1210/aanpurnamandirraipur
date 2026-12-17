@@ -646,7 +646,7 @@ document.getElementById('year').textContent =
     if (isPhoto) {
       if (!item.image_url) return null;
       const img = document.createElement("img");
-      img.src = item.image_url;
+      img.src = getDisplayImageUrl(item.image_url);
       img.alt = item.title || "Temple photo";
       img.loading = "lazy";
       card.append(img);
