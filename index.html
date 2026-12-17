@@ -628,7 +628,7 @@ document.getElementById('year').textContent =
 
   // LIVE ANNOUNCEMENTS AND PHOTOS
   // Replace this with your deployed Apps Script Web App URL.
-  const TEMPLE_API_URL = "https://script.google.com/macros/s/AKfycbzkz_U23miGs6oKvwh5pOJfBMr6YNq_vi-UIXi9z8I2uLyH_0dfzKSj0ZMMi2P556-9/exec";
+  const TEMPLE_API_URL = "https://script.google.com/macros/s/AKfycbwgFsDe4GYtjTyLj6Kwpq7WGFNeDiq9pTIW9l-FEkw4wIUlTpYFiZzPWUPu3LJId9sy/exec";
 
   function showLiveMessage(id, message) {
     const el = document.getElementById(id);
@@ -637,6 +637,22 @@ document.getElementById('year').textContent =
     p.className = "live-status";
     p.textContent = message;
     el.replaceChildren(p);
+  }
+
+  // Convert common Google Drive share links into embeddable thumbnail URLs.
+  function getDisplayImageUrl(rawUrl) {
+    if (!rawUrl) return "";
+
+    const url = String(rawUrl).trim();
+    let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (!match) match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (!match) match = url.match(/drive\.google\.com\/thumbnail\?id=([a-zA-Z0-9_-]+)/);
+
+    if (!match) return url;
+
+    const fileId = match[1];
+    return "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(fileId) + "&sz=w1200";
   }
 
   function makeLiveCard(item, isPhoto) {
@@ -649,6 +665,14 @@ document.getElementById('year').textContent =
       img.src = getDisplayImageUrl(item.image_url);
       img.alt = item.title || "Temple photo";
       img.loading = "lazy";
+      img.onerror = function () {
+        img.alt = "Photo could not be loaded. Check Google Drive sharing permissions.";
+        img.style.display = "none";
+        const note = document.createElement("p");
+        note.className = "live-status";
+        note.textContent = "This photo could not be loaded. Please check that its Google Drive sharing is set to Anyone with the link – Viewer.";
+        card.insertBefore(note, card.firstChild);
+      };
       card.append(img);
     }
 
