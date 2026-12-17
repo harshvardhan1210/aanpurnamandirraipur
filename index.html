@@ -7,256 +7,1148 @@
 <meta name="theme-color" content="#6f1d12">
 <link rel="icon" href="maalogo.jpg" type="image/jpeg">
 <title>Shree Annapurna Mata Mandir</title>
+
 <style>
-:root{--maroon:#641b16;--deep:#35100e;--gold:#f6d78a;--cream:#fff6e6}
+:root{
+  --maroon:#641b16;
+  --deep:#35100e;
+  --gold:#f6d78a;
+  --cream:#fff6e6;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fff8e9;background:#2d0e0b}
-header{position:sticky;top:0;z-index:5;background:#3b100eef;backdrop-filter:blur(12px);border-bottom:1px solid #dba64a55}
-nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:bold;color:var(--gold);font-size:15px}
-.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;object-fit:cover}
-nav a{color:#ffedc7;text-decoration:none;font:13px Arial,sans-serif;margin-left:15px}
+body{
+  margin:0;
+  font-family:Georgia,'Times New Roman',serif;
+  color:#fff8e9;
+  background:#2d0e0b;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#3b100eef;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #dba64a55;
+}
+nav{
+  max-width:1100px;
+  margin:auto;
+  padding:13px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:bold;
+  color:var(--gold);
+  font-size:15px;
+}
+.brand-mark{
+  width:42px;
+  height:42px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  object-fit:cover;
+}
+nav a{
+  color:#ffedc7;
+  text-decoration:none;
+  font:13px Arial,sans-serif;
+  margin-left:15px;
+}
 nav a:hover{color:var(--gold)}
-.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:75px 20px 85px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#9a3c1c 0%,#5c1b14 43%,#2d0e0b 100%)}
-.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #f6d78a33;border-radius:50%;top:70px;animation:rotate 40s linear infinite}
-.hero:after{width:440px;height:440px;animation-direction:reverse}
+
+.hero{
+  min-height:650px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:75px 20px 85px;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,#9a3c1c 0%,#5c1b14 43%,#2d0e0b 100%);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid #f6d78a33;
+  border-radius:50%;
+  top:70px;
+  animation:rotate 40s linear infinite;
+}
+.hero:after{
+  width:440px;
+  height:440px;
+  animation-direction:reverse;
+}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.hero-inner{position:relative;z-index:1;max-width:760px}
-.om{font-size:52px;color:var(--gold);text-shadow:0 0 25px #ffc65b88;margin-bottom:14px}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#f6d78a;font:12px Arial,sans-serif}
-h1{font-size:clamp(36px,8vw,66px);line-height:1.12;margin:18px 0;color:#fff0c8}
-.subtitle{font-size:19px;color:#f6d9ad;line-height:1.7;max-width:620px;margin:0 auto 28px}
-.btn{display:inline-block;padding:13px 22px;margin:6px;border-radius:30px;text-decoration:none;font:bold 14px Arial,sans-serif;transition:.25s}
-.primary{background:linear-gradient(120deg,#f4cf78,#e99a32);color:#43120e}
-.secondary{border:1px solid #f3d28a;color:#ffebc1}
+.hero-inner{
+  position:relative;
+  z-index:1;
+  max-width:760px;
+}
+.om{
+  font-size:52px;
+  color:var(--gold);
+  text-shadow:0 0 25px #ffc65b88;
+  margin-bottom:14px;
+}
+.eyebrow{
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#f6d78a;
+  font:12px Arial,sans-serif;
+}
+h1{
+  font-size:clamp(36px,8vw,66px);
+  line-height:1.12;
+  margin:18px 0;
+  color:#fff0c8;
+}
+.subtitle{
+  font-size:19px;
+  color:#f6d9ad;
+  line-height:1.7;
+  max-width:620px;
+  margin:0 auto 28px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  margin:6px;
+  border-radius:30px;
+  text-decoration:none;
+  font:bold 14px Arial,sans-serif;
+  transition:.25s;
+}
+.primary{
+  background:linear-gradient(120deg,#f4cf78,#e99a32);
+  color:#43120e;
+}
+.secondary{
+  border:1px solid #f3d28a;
+  color:#ffebc1;
+}
 .btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+
 section{padding:70px 20px}
 .wrap{max-width:1000px;margin:auto}
-.section-title{text-align:center;color:var(--gold);font-size:34px;margin:0 0 12px}
-.section-lead{text-align:center;color:#e9c9a1;line-height:1.7;margin:0 auto 35px;max-width:650px}
-.about,.gallery,.video-section,.live-section{background:#fff4df;color:#4a1a13}
-.about .section-title,.gallery .section-title,.video-section .section-title,.live-section .section-title{color:#74251a}
-.about .section-lead,.gallery p,.video-section .section-lead,.live-section .section-lead{color:#704638}
-.about-card{max-width:790px;margin:auto;padding:28px;border:1px solid #d7a64e;border-radius:18px;background:#fffaf0;text-align:center;line-height:1.9;font-size:17px}
-.symbol{font-size:35px;color:#a84a1d;margin-bottom:8px}
-.location-section{padding:56px 20px;background:#fff8ed;text-align:center;color:#4a1a13}
-.location-card{max-width:720px;margin:24px auto 0;padding:28px;border-radius:18px;background:#fff;border:1px solid #ead8bd;box-shadow:0 8px 24px #461e0f14}
+.section-title{
+  text-align:center;
+  color:var(--gold);
+  font-size:34px;
+  margin:0 0 12px;
+}
+.section-lead{
+  text-align:center;
+  color:#e9c9a1;
+  line-height:1.7;
+  margin:0 auto 35px;
+  max-width:650px;
+}
+.about,.gallery,.video-section,.live-section{
+  background:#fff4df;
+  color:#4a1a13;
+}
+.about .section-title,
+.gallery .section-title,
+.video-section .section-title,
+.live-section .section-title{
+  color:#74251a;
+}
+.about .section-lead,
+.gallery p,
+.video-section .section-lead,
+.live-section .section-lead{
+  color:#704638;
+}
+.about-card{
+  max-width:790px;
+  margin:auto;
+  padding:28px;
+  border:1px solid #d7a64e;
+  border-radius:18px;
+  background:#fffaf0;
+  text-align:center;
+  line-height:1.9;
+  font-size:17px;
+}
+.symbol{
+  font-size:35px;
+  color:#a84a1d;
+  margin-bottom:8px;
+}
+
+.location-section{
+  padding:56px 20px;
+  background:#fff8ed;
+  text-align:center;
+  color:#4a1a13;
+}
+.location-card{
+  max-width:720px;
+  margin:24px auto 0;
+  padding:28px;
+  border-radius:18px;
+  background:#fff;
+  border:1px solid #ead8bd;
+  box-shadow:0 8px 24px #461e0f14;
+}
 .location-pin{font-size:38px;margin-bottom:10px}
 .location-card p{font-size:18px;line-height:1.6}
-.location-link{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;margin-top:12px;border-radius:12px;background:#7b241c;color:#fff;text-decoration:none;font-size:18px;font-weight:700}
+.location-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  padding:14px 24px;
+  margin-top:12px;
+  border-radius:12px;
+  background:#7b241c;
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:700;
+}
+
 .social{background:linear-gradient(150deg,#3a100d,#5b1b13)}
-.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:760px;margin:auto}
-.social-card{padding:22px;border:1px solid #d9a34e66;border-radius:16px;background:#ffffff0b;text-decoration:none;color:#fff1d2;display:flex;align-items:center;gap:15px;transition:.25s}
-.social-card:hover{transform:translateY(-4px);background:#ffffff17;border-color:var(--gold)}
-.social-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#8b351d;color:#ffdf9a;font:bold 19px Arial,sans-serif}
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:760px;
+  margin:auto;
+}
+.social-card{
+  padding:22px;
+  border:1px solid #d9a34e66;
+  border-radius:16px;
+  background:#ffffff0b;
+  text-decoration:none;
+  color:#fff1d2;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  transition:.25s;
+}
+.social-card:hover{
+  transform:translateY(-4px);
+  background:#ffffff17;
+  border-color:var(--gold);
+}
+.social-icon{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#8b351d;
+  color:#ffdf9a;
+  font:bold 19px Arial,sans-serif;
+}
 .social-card strong{display:block;font-size:18px}
-.social-card small{display:block;color:#e6bd8d;margin-top:5px;font:12px Arial,sans-serif}
-.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.live-card{background:#fffaf0;border:1px solid #d7a64e;border-radius:15px;padding:18px;text-align:left;box-shadow:0 8px 20px #5b1b1415}
+.social-card small{
+  display:block;
+  color:#e6bd8d;
+  margin-top:5px;
+  font:12px Arial,sans-serif;
+}
+
+/* COMBINED LIVE + YOUTUBE SECTION */
+.stream-section{
+  background:linear-gradient(150deg,#fff8ec,#f9e8ca);
+  color:#4a1a13;
+}
+.stream-section .section-title{color:#74251a}
+.stream-section .section-lead{color:#704638}
+
+.stream-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  align-items:start;
+}
+.stream-card{
+  min-width:0;
+  background:#fffdf7;
+  border:1px solid #d7a64e;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 10px 28px #5b1b1418;
+}
+.stream-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:14px;
+}
+.stream-heading h3{
+  margin:0;
+  color:#74251a;
+  font-size:21px;
+}
+.live-indicator{
+  background:#b51f19;
+  color:white;
+  padding:7px 11px;
+  border-radius:30px;
+  font:bold 11px Arial,sans-serif;
+}
+.video-indicator{
+  background:#f1dfb9;
+  color:#74251a;
+  padding:7px 11px;
+  border-radius:30px;
+  font:bold 11px Arial,sans-serif;
+}
+.player-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#210907;
+  border-radius:12px;
+  overflow:hidden;
+}
+.player-frame iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.stream-description{
+  color:#704638;
+  font:13px/1.7 Arial,sans-serif;
+  margin:13px 0 0;
+}
+.stream-watch{
+  display:inline-block;
+  background:#8a2c1f;
+  color:#fff;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:9px;
+  margin-top:13px;
+  font:bold 13px Arial,sans-serif;
+}
+.stream-watch:hover{background:#5c1b14}
+.stream-message{
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:30px 12px;
+  min-height:180px;
+  color:#704638;
+  line-height:1.7;
+}
+.stream-message strong{
+  color:#74251a;
+  display:block;
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+/* ANNOUNCEMENTS AND PHOTOS */
+.live-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.live-card{
+  background:#fffaf0;
+  border:1px solid #d7a64e;
+  border-radius:15px;
+  padding:18px;
+  text-align:left;
+  box-shadow:0 8px 20px #5b1b1415;
+}
 .live-card h3{color:#74251a;margin:0 0 9px}
-.live-card p{color:#704638;line-height:1.65;white-space:pre-wrap}
-.live-card img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;border-radius:10px;background:#f3e5ce}
-.live-date{color:#9a6b39;font:12px Arial,sans-serif;margin-top:10px}
+.live-card p{
+  color:#704638;
+  line-height:1.65;
+  white-space:pre-wrap;
+}
+.live-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+  border-radius:10px;
+  background:#f3e5ce;
+}
+.live-date{
+  color:#9a6b39;
+  font:12px Arial,sans-serif;
+  margin-top:10px;
+}
 .live-status{text-align:center;color:#704638}
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.mini-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:4px solid #d7a64e;border-radius:16px;background:#2d0e0b;box-shadow:0 12px 28px #5b1b1425}
-.darshan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:28px}
-.darshan-grid img{width:100%;height:520px;object-fit:cover;object-position:top;border:5px solid #d7a64e;border-radius:18px;background:#2d0e0b;box-shadow:0 15px 35px #5b1b1425}
-.live-player{position:relative;width:100%;aspect-ratio:16/9;background:#210907;border-radius:14px;overflow:hidden}
-.live-player iframe{width:100%;height:100%;border:0}
-.live-watch{display:inline-block;background:#8a2c1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:9px;margin-top:12px;font:bold 14px Arial}
-footer{text-align:center;padding:28px 15px;color:#dcb98e;background:#210907;font:13px Arial,sans-serif}
+
+/* LOCAL VIDEOS */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:28px;
+}
+.mini-video{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border:4px solid #d7a64e;
+  border-radius:16px;
+  background:#2d0e0b;
+  box-shadow:0 12px 28px #5b1b1425;
+}
+
+/* DARSHAN GALLERY */
+.darshan-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+  margin-top:28px;
+}
+.darshan-grid img{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  object-position:top;
+  border:5px solid #d7a64e;
+  border-radius:18px;
+  background:#2d0e0b;
+  box-shadow:0 15px 35px #5b1b1425;
+}
+
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#dcb98e;
+  background:#210907;
+  font:13px Arial,sans-serif;
+}
 footer span{color:#f3ce7c}
-@media(max-width:800px){.darshan-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}.darshan-grid img{height:auto;max-height:640px;object-fit:contain}.video-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
-@media(max-width:600px){nav{align-items:flex-start}.brand{font-size:12px}.brand-mark{width:34px;height:34px}nav .links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}nav a{margin:0;font-size:11px}.hero{min-height:590px}.social-grid{grid-template-columns:1fr}section{padding:55px 17px}.about-card{padding:22px 18px}.live-grid{grid-template-columns:1fr}}
+
+@media(max-width:800px){
+  .darshan-grid{
+    grid-template-columns:1fr;
+    max-width:380px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .darshan-grid img{
+    height:auto;
+    max-height:640px;
+    object-fit:contain;
+  }
+  .video-grid{
+    grid-template-columns:1fr;
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .stream-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{align-items:flex-start}
+  .brand{font-size:12px}
+  .brand-mark{width:34px;height:34px}
+  nav .links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:7px;
+  }
+  nav a{margin:0;font-size:11px}
+  .hero{min-height:590px}
+  .social-grid{grid-template-columns:1fr}
+  section{padding:55px 17px}
+  .about-card{padding:22px 18px}
+  .live-grid{grid-template-columns:1fr}
+  .stream-card{padding:13px}
+}
 </style>
 </head>
-<body>
-<header><nav>
-  <div class="brand"><img class="brand-mark" src="maalogo.jpg" alt="Annapurna Mata Mandir logo"><span>SHREE ANNAPURNA MATA MANDIR</span></div>
-  <div class="links">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#gallery">Darshan</a>
-    <a href="#announcements">Updates</a><a href="#live-darshan">Live</a><a href="#connect">Connect</a><a href="#videos">Videos</a>
-  </div>
-</nav></header>
-<main>
-<section class="hero" id="home"><div class="hero-inner">
-  <div class="om">ॐ</div><div class="eyebrow">જય માં અન્નપૂર્ણા</div>
-  <h1>શ્રી અન્નપૂર્ણા માતા મંદિર</h1>
-  <p class="subtitle">શ્રદ્ધા • ભક્તિ • સેવા<br>May Maa Annapurna bless every home with peace, happiness and abundance.</p>
-  <a class="btn primary" href="#connect">Connect With Us</a><a class="btn secondary" href="#about">Discover Our Mandir</a>
-</div></section>
 
-<section class="about" id="about"><div class="wrap">
-  <div class="symbol">🪔</div><h2 class="section-title">માતાજીના ચરણોમાં સ્વાગત છે</h2>
+<body>
+
+<header>
+<nav>
+  <div class="brand">
+    <img class="brand-mark" src="maalogo.jpg" alt="Annapurna Mata Mandir logo">
+    <span>SHREE ANNAPURNA MATA MANDIR</span>
+  </div>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Darshan</a>
+    <a href="#announcements">Updates</a>
+    <a href="#live-darshan">Live</a>
+    <a href="#connect">Connect</a>
+    <a href="#videos">Videos</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+  <div class="om">ॐ</div>
+  <div class="eyebrow">જય માં અન્નપૂર્ણા</div>
+  <h1>શ્રી અન્નપૂર્ણા માતા મંદિર</h1>
+  <p class="subtitle">
+    શ્રદ્ધા • ભક્તિ • સેવા<br>
+    May Maa Annapurna bless every home with peace, happiness and abundance.
+  </p>
+  <a class="btn primary" href="#connect">Connect With Us</a>
+  <a class="btn secondary" href="#about">Discover Our Mandir</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="wrap">
+  <div class="symbol">🪔</div>
+  <h2 class="section-title">માતાજીના ચરણોમાં સ્વાગત છે</h2>
   <p class="section-lead">Welcome to the devotional home of Maa Annapurna.</p>
   <div class="about-card">
     <p>માતા અન્નપૂર્ણા સૌના જીવનમાં અન્ન, સમૃદ્ધિ, સુખ અને શાંતિ વરસાવે તેવી પ્રાર્થના.</p>
     <p>Join our devotional community for mandir updates, vrat mahotsav information, bhajans and spiritual celebrations.</p>
     <p><strong>જય માં અન્નપૂર્ણા 🙏</strong></p>
   </div>
-</div></section>
+</div>
+</section>
 
-<section class="location-section" id="visit"><div class="wrap">
-  <h2 class="section-title">મંદિરે પધારો</h2><p class="section-lead">Visit Shree Annapurna Mata Mandir, Raipur</p>
-  <div class="location-card"><div class="location-pin">📍</div><h3>Find Our Mandir</h3>
+<section class="location-section" id="visit">
+<div class="wrap">
+  <h2 class="section-title">મંદિરે પધારો</h2>
+  <p class="section-lead">Visit Shree Annapurna Mata Mandir, Raipur</p>
+  <div class="location-card">
+    <div class="location-pin">📍</div>
+    <h3>Find Our Mandir</h3>
     <p>Open the temple location in Google Maps and get directions for your visit.</p>
-    <a class="location-link" href="https://maps.app.goo.gl/gRKsWrcJRHWWm6cPA?g_st=ac" target="_blank" rel="noopener noreferrer">📍 Get Directions on Google Maps</a>
+    <a class="location-link"
+       href="https://maps.app.goo.gl/gRKsWrcJRHWWm6cPA?g_st=ac"
+       target="_blank" rel="noopener noreferrer">
+       📍 Get Directions on Google Maps
+    </a>
   </div>
-</div></section>
+</div>
+</section>
 
-<section class="social" id="connect"><div class="wrap">
-  <h2 class="section-title">Stay Connected</h2><p class="section-lead">Follow, watch and join our devotional community on social media.</p>
+<section class="social" id="connect">
+<div class="wrap">
+  <h2 class="section-title">Stay Connected</h2>
+  <p class="section-lead">Follow, watch and join our devotional community on social media.</p>
   <div class="social-grid">
-    <a class="social-card" href="https://chat.whatsapp.com/CdlhIWLmetJA1I9EkLYVlb?s=cl&p=a&iam=2" target="_blank" rel="noopener"><div class="social-icon">WA</div><div><strong>WhatsApp</strong><small>Join our devotional group</small></div></a>
-    <a class="social-card" href="https://www.instagram.com/raipurannapurnamandir?fqnt=Y3pkb2xlYWl5bDN3" target="_blank" rel="noopener"><div class="social-icon">IG</div><div><strong>Instagram</strong><small>Photos, updates &amp; moments</small></div></a>
-    <a class="social-card" href="https://youtube.com/@shreeannapurnavratmahotsav3692?si=Tviq9aM_3Vs2fbTS" target="_blank" rel="noopener"><div class="social-icon">▶</div><div><strong>YouTube</strong><small>Watch devotional videos</small></div></a>
-    <a class="social-card" href="https://www.facebook.com/share/1ADyGfJmva/" target="_blank" rel="noopener"><div class="social-icon">f</div><div><strong>Facebook</strong><small>Visit our Facebook page</small></div></a>
+
+    <a class="social-card"
+       href="https://chat.whatsapp.com/CdlhIWLmetJA1I9EkLYVlb?s=cl&p=a&iam=2"
+       target="_blank" rel="noopener">
+      <div class="social-icon">WA</div>
+      <div><strong>WhatsApp</strong><small>Join our devotional group</small></div>
+    </a>
+
+    <a class="social-card"
+       href="https://www.instagram.com/raipurannapurnamandir?fqnt=Y3pkb2xlYWl5bDN3"
+       target="_blank" rel="noopener">
+      <div class="social-icon">IG</div>
+      <div><strong>Instagram</strong><small>Photos, updates &amp; moments</small></div>
+    </a>
+
+    <a class="social-card"
+       href="https://youtube.com/@shreeannapurnavratmahotsav3692?si=Tviq9aM_3Vs2fbTS"
+       target="_blank" rel="noopener">
+      <div class="social-icon">▶</div>
+      <div><strong>YouTube</strong><small>Watch devotional videos</small></div>
+    </a>
+
+    <a class="social-card"
+       href="https://www.facebook.com/share/1ADyGfJmva/"
+       target="_blank" rel="noopener">
+      <div class="social-icon">f</div>
+      <div><strong>Facebook</strong><small>Visit our Facebook page</small></div>
+    </a>
+
   </div>
-</div></section>
+</div>
+</section>
 
-<section class="live-section" id="live-darshan"><div class="wrap">
-  <h2 class="section-title">🔴 Live Darshan</h2>
-  <p class="section-lead">Watch the live darshan and aarti of Maa Annapurna.</p>
-  <div id="liveDarshanContent" class="live-card live-status">Checking live darshan status…</div>
-</div></section>
+<!-- LIVE DARSHAN + YOUTUBE VIDEO IN ONE SECTION -->
+<section class="stream-section" id="live-darshan">
+<div class="wrap">
 
-<section class="live-section" id="announcements"><div class="wrap">
-  <h2 class="section-title">મંદિરની જાહેરાતો</h2><p class="section-lead">Latest announcements and important updates from our mandir</p>
-  <div id="announcementList" class="live-grid"><p class="live-status">Loading announcements...</p></div>
-</div></section>
+  <h2 class="section-title">🙏 Live Darshan &amp; YouTube Videos</h2>
+  <p class="section-lead">
+    Watch Maa Annapurna Live Darshan and devotional YouTube videos together.
+  </p>
 
-<section class="live-section" id="uploaded-photos"><div class="wrap">
-  <h2 class="section-title">નવી મંદિરની તસવીરો</h2><p class="section-lead">Latest photos uploaded from our temple admin panel</p>
-  <div id="uploadedPhotoList" class="live-grid"><p class="live-status">Loading photos...</p></div>
-</div></section>
+  <div class="stream-grid">
 
-<section class="video-section" id="videos"><div class="wrap">
-  <h2 class="section-title">ભક્તિમય વિડિઓઝ</h2><p class="section-lead">Devotional moments from Shree Annapurna Mata Mandir</p>
+    <!-- LIVE DARSHAN PLAYER -->
+    <article class="stream-card">
+      <div class="stream-heading">
+        <h3>Live Darshan</h3>
+        <span class="live-indicator">● LIVE</span>
+      </div>
+
+      <div id="liveDarshanContent">
+        <div class="stream-message">
+          Checking live darshan status...
+        </div>
+      </div>
+
+    </article>
+
+    <!-- REGULAR YOUTUBE VIDEO PLAYER -->
+    <article class="stream-card">
+      <div class="stream-heading">
+        <h3>Devotional Video</h3>
+        <span class="video-indicator">▶ YOUTUBE</span>
+      </div>
+
+      <div class="player-frame">
+        <iframe
+          id="regularYoutubePlayer"
+          src="https://www.youtube-nocookie.com/embed/6ob6YKKPGWI?rel=0"
+          title="Annapurna Mandir Devotional Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <p class="stream-description">
+        Watch devotional videos and bhakti moments of Shree Annapurna Mata Mandir.
+      </p>
+
+      <a
+        class="stream-watch"
+        id="regularYoutubeLink"
+        href="https://www.youtube.com/watch?v=6ob6YKKPGWI"
+        target="_blank"
+        rel="noopener noreferrer">
+        ▶ Watch on YouTube
+      </a>
+
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="live-section" id="announcements">
+<div class="wrap">
+  <h2 class="section-title">મંદિરની જાહેરાતો</h2>
+  <p class="section-lead">Latest announcements and important updates from our mandir</p>
+  <div id="announcementList" class="live-grid">
+    <p class="live-status">Loading announcements...</p>
+  </div>
+</div>
+</section>
+
+<!-- UPLOADED PHOTOS -->
+<section class="live-section" id="uploaded-photos">
+<div class="wrap">
+  <h2 class="section-title">નવી મંદિરની તસવીરો</h2>
+  <p class="section-lead">Latest photos uploaded from our temple admin panel</p>
+  <div id="uploadedPhotoList" class="live-grid">
+    <p class="live-status">Loading photos...</p>
+  </div>
+</div>
+</section>
+
+<!-- EXISTING LOCAL VIDEOS -->
+<section class="video-section" id="videos">
+<div class="wrap">
+  <h2 class="section-title">ભક્તિમય વિડિઓઝ</h2>
+  <p class="section-lead">Devotional moments from Shree Annapurna Mata Mandir</p>
+
   <div class="video-grid">
     <video class="mini-video" src="Video-30298.mp4" autoplay muted loop playsinline preload="metadata"></video>
     <video class="mini-video" src="Video-52871.mp4" autoplay muted loop playsinline preload="metadata"></video>
     <video class="mini-video" src="Video-84493.mp4" autoplay muted loop playsinline preload="metadata"></video>
     <video class="mini-video" src="Video-85971.mp4" autoplay muted loop playsinline preload="metadata"></video>
   </div>
-</div></section>
+</div>
+</section>
 
-<section class="gallery" id="gallery"><div class="wrap">
-  <h2 class="section-title">માતાજીના ભવ્ય દર્શન</h2><p>Grand Darshan of Maa Annapurna</p>
+<!-- DARSHAN GALLERY -->
+<section class="gallery" id="gallery">
+<div class="wrap">
+  <h2 class="section-title">માતાજીના ભવ્ય દર્શન</h2>
+  <p>Grand Darshan of Maa Annapurna</p>
+
   <div class="darshan-grid">
     <img src="maa1.jpg" alt="Maa Annapurna darshan with decorative backdrop">
     <img src="maa2.jpg.jpg" alt="Maa Annapurna darshan with orange backdrop">
     <img src="maa3.jpg" alt="Maa Annapurna darshan in ornate maroon shrine">
     <img src="maa4.jpg" alt="Maa Annapurna darshan in green and yellow attire">
   </div>
-</div></section>
+</div>
+</section>
+
 </main>
-<footer>Made with devotion <span>ॐ જય માં અન્નપૂર્ણા 🙏</span><br><br>© <span id="year"></span> Shree Annapurna Mata Mandir</footer>
+
+<footer>
+  Made with devotion <span>ॐ જય માં અન્નપૂર્ણા 🙏</span>
+  <br><br>
+  © <span id="year"></span> Shree Annapurna Mata Mandir
+</footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-const TEMPLE_API_URL="https://script.google.com/macros/s/AKfycbyTxNJarjGTUPEryPraBt4Fr28v5faM6ezud5nk0ze4f1ChpISnGryGw7UDtdEZxRR5/exec";
+/* ===================================
+   WEBSITE CONFIGURATION
+=================================== */
 
-function showLiveMessage(id,message){
-  const el=document.getElementById(id);if(!el)return;
-  const p=document.createElement("p");p.className="live-status";p.textContent=message;el.replaceChildren(p);
+const TEMPLE_API_URL =
+"https://script.google.com/macros/s/AKfycbyTxNJarjGTUPEryPraBt4Fr28v5faM6ezud5nk0ze4f1ChpISnGryGw7UDtdEZxRR5/exec";
+
+/*
+  REGULAR YOUTUBE VIDEO
+
+  This is separate from the Live Darshan URL.
+  Replace this with any normal YouTube video URL
+  whenever you want to change the devotional video.
+*/
+
+const REGULAR_YOUTUBE_URL =
+"https://www.youtube.com/watch?v=6ob6YKKPGWI";
+
+/* ===================================
+   YOUTUBE URL CONVERTER
+=================================== */
+
+function youtubeId(value) {
+  if (!value) return "";
+
+  const input = String(value).trim();
+
+  if (/^[a-zA-Z0-9_-]{11}$/.test(input)) {
+    return input;
+  }
+
+  try {
+    const u = new URL(input);
+    const host = u.hostname.toLowerCase();
+
+    const allowedHosts = [
+      "youtube.com",
+      "www.youtube.com",
+      "m.youtube.com",
+      "youtube-nocookie.com",
+      "www.youtube-nocookie.com",
+      "youtu.be",
+      "www.youtu.be"
+    ];
+
+    if (!allowedHosts.includes(host)) return "";
+
+    if (host.includes("youtu.be")) {
+      return u.pathname.split("/").filter(Boolean)[0] || "";
+    }
+
+    if (u.searchParams.get("v")) {
+      return u.searchParams.get("v");
+    }
+
+    const parts = u.pathname.split("/").filter(Boolean);
+
+    const index = parts.findIndex(x =>
+      ["live", "embed", "shorts"].includes(x)
+    );
+
+    return index >= 0 ? (parts[index + 1] || "") : "";
+
+  } catch (e) {
+    return "";
+  }
 }
-function getDisplayImageUrl(rawUrl){
-  if(!rawUrl)return "";
-  const url=String(rawUrl).trim();
-  let match=url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(!match)match=url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if(!match)match=url.match(/drive\.google\.com\/thumbnail\?id=([a-zA-Z0-9_-]+)/);
-  return match?"https://drive.google.com/thumbnail?id="+encodeURIComponent(match[1])+"&sz=w1200":url;
+
+/* ===================================
+   REGULAR YOUTUBE VIDEO
+=================================== */
+
+function loadRegularYoutube() {
+  const id = youtubeId(REGULAR_YOUTUBE_URL);
+
+  const iframe = document.getElementById("regularYoutubePlayer");
+  const link = document.getElementById("regularYoutubeLink");
+
+  if (!iframe || !link) return;
+
+  if (!id) {
+    iframe.removeAttribute("src");
+    link.style.display = "none";
+    return;
+  }
+
+  iframe.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    encodeURIComponent(id) + "?rel=0";
+
+  link.href =
+    "https://www.youtube.com/watch?v=" +
+    encodeURIComponent(id);
+
+  link.style.display = "inline-block";
 }
-function makeLiveCard(item,isPhoto){
-  const card=document.createElement("article");card.className="live-card";
-  if(isPhoto){
-    if(!item.image_url)return null;
-    const img=document.createElement("img");img.src=getDisplayImageUrl(item.image_url);
-    img.alt=item.title||"Temple photo";img.loading="lazy";
-    img.onerror=()=>{img.alt="Photo could not be loaded. Check Drive sharing permissions.";};
+
+/* ===================================
+   ANNOUNCEMENTS AND PHOTOS
+=================================== */
+
+function showLiveMessage(id, message) {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  const p = document.createElement("p");
+  p.className = "live-status";
+  p.textContent = message;
+  el.replaceChildren(p);
+}
+
+function getDisplayImageUrl(rawUrl) {
+  if (!rawUrl) return "";
+
+  const url = String(rawUrl).trim();
+
+  let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+
+  if (!match) {
+    match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  }
+
+  if (!match) {
+    match = url.match(/drive\.google\.com\/thumbnail\?id=([a-zA-Z0-9_-]+)/);
+  }
+
+  return match
+    ? "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(match[1]) + "&sz=w1200"
+    : url;
+}
+
+function makeLiveCard(item, isPhoto) {
+  const card = document.createElement("article");
+  card.className = "live-card";
+
+  if (isPhoto) {
+    if (!item.image_url) return null;
+
+    const img = document.createElement("img");
+    img.src = getDisplayImageUrl(item.image_url);
+    img.alt = item.title || "Temple photo";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.alt = "Photo could not be loaded. Check Drive sharing permissions.";
+    };
+
     card.append(img);
   }
-  const title=document.createElement("h3");title.textContent=item.title||(isPhoto?"Temple Photo":"Mandir Announcement");card.append(title);
-  if(!isPhoto&&item.content){const p=document.createElement("p");p.textContent=item.content;card.append(p);}
-  if(item.date){const d=document.createElement("div");d.className="live-date";d.textContent=item.date;card.append(d);}
+
+  const title = document.createElement("h3");
+  title.textContent =
+    item.title || (isPhoto ? "Temple Photo" : "Mandir Announcement");
+
+  card.append(title);
+
+  if (!isPhoto && item.content) {
+    const p = document.createElement("p");
+    p.textContent = item.content;
+    card.append(p);
+  }
+
+  if (item.date) {
+    const d = document.createElement("div");
+    d.className = "live-date";
+    d.textContent = item.date;
+    card.append(d);
+  }
+
   return card;
 }
-function renderTempleUpdates(items){
-  const announcements=items.filter(x=>String(x.type||"").toLowerCase()==="announcement");
-  const photos=items.filter(x=>String(x.type||"").toLowerCase()==="photo");
-  const a=document.getElementById("announcementList"),p=document.getElementById("uploadedPhotoList");
-  a.replaceChildren();p.replaceChildren();
-  if(!announcements.length)showLiveMessage("announcementList","No announcements at the moment.");
-  else announcements.forEach(x=>{const c=makeLiveCard(x,false);if(c)a.append(c);});
-  if(!photos.length)showLiveMessage("uploadedPhotoList","No new photos have been uploaded yet.");
-  else{photos.forEach(x=>{const c=makeLiveCard(x,true);if(c)p.append(c);});if(!p.children.length)showLiveMessage("uploadedPhotoList","No photo links are available yet.");}
+
+function renderTempleUpdates(items) {
+  const announcements = items.filter(x =>
+    String(x.type || "").toLowerCase() === "announcement"
+  );
+
+  const photos = items.filter(x =>
+    String(x.type || "").toLowerCase() === "photo"
+  );
+
+  const a = document.getElementById("announcementList");
+  const p = document.getElementById("uploadedPhotoList");
+
+  a.replaceChildren();
+  p.replaceChildren();
+
+  if (!announcements.length) {
+    showLiveMessage("announcementList", "No announcements at the moment.");
+  } else {
+    announcements.forEach(x => {
+      const c = makeLiveCard(x, false);
+      if (c) a.append(c);
+    });
+  }
+
+  if (!photos.length) {
+    showLiveMessage("uploadedPhotoList", "No new photos have been uploaded yet.");
+  } else {
+    photos.forEach(x => {
+      const c = makeLiveCard(x, true);
+      if (c) p.append(c);
+    });
+
+    if (!p.children.length) {
+      showLiveMessage("uploadedPhotoList", "No photo links are available yet.");
+    }
+  }
 }
-function jsonpRequest(parameter,callbackName,onData,onError){
-  const script=document.createElement("script");
-  const cleanup=()=>{script.remove();try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}};
-  window[callbackName]=data=>{cleanup();onData(data);};
-  script.onerror=()=>{cleanup();onError();};
-  script.src=TEMPLE_API_URL+"?"+parameter+"&callback="+callbackName+"&t="+Date.now();
+
+/* ===================================
+   JSONP API
+=================================== */
+
+function jsonpRequest(parameter, callbackName, onData, onError) {
+  const script = document.createElement("script");
+
+  const cleanup = () => {
+    script.remove();
+
+    try {
+      delete window[callbackName];
+    } catch (e) {
+      window[callbackName] = undefined;
+    }
+  };
+
+  window[callbackName] = data => {
+    cleanup();
+    onData(data);
+  };
+
+  script.onerror = () => {
+    cleanup();
+    onError();
+  };
+
+  script.src =
+    TEMPLE_API_URL + "?" + parameter +
+    "&callback=" + callbackName +
+    "&t=" + Date.now();
+
   document.body.appendChild(script);
 }
-function loadTempleUpdates(){
-  if(!TEMPLE_API_URL||TEMPLE_API_URL.includes("PASTE_YOUR_")){
-    showLiveMessage("announcementList","Website updates are not connected yet.");
-    showLiveMessage("uploadedPhotoList","Website photos are not connected yet.");return;
-  }
-  jsonpRequest("public=1","templeUpdatesCallback",data=>{
-    if(!Array.isArray(data)){showLiveMessage("announcementList","Could not read temple updates.");return;}
-    renderTempleUpdates(data);
-  },()=>{
-    showLiveMessage("announcementList","Updates could not be loaded. Check the Apps Script URL and deployment access.");
-    showLiveMessage("uploadedPhotoList","Photos could not be loaded. Check the Apps Script URL and deployment access.");
-  });
-}
-function youtubeId(value){
-  try{
-    const u=new URL(value);
-    if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";
-    if(u.searchParams.get("v"))return u.searchParams.get("v");
-    const parts=u.pathname.split("/").filter(Boolean);
-    const i=parts.findIndex(x=>["live","embed","shorts"].includes(x));
-    return i>=0?(parts[i+1]||""):"";
-  }catch(e){return "";}
-}
-function loadLiveDarshan(){
-  const box=document.getElementById("liveDarshanContent");
-  if(!TEMPLE_API_URL||TEMPLE_API_URL.includes("PASTE_YOUR_")){box.textContent="Live Darshan will appear here when configured.";return;}
-  jsonpRequest("live=1","templeLiveCallback",data=>{
-    box.replaceChildren();
-    if(!data||!data.enabled||!data.url){box.textContent="Live Darshan is currently not scheduled. Please visit again for updates.";return;}
-    const h=document.createElement("h3");h.textContent=data.title||"Maa Annapurna Live Darshan";box.append(h);
-    const status=document.createElement("p");status.textContent=data.status==="live"?"🔴 LIVE NOW":(data.date||"")+(data.time?" • "+data.time:"");box.append(status);
-    const id=youtubeId(data.url);
-    if(data.status==="live"&&id){
-      const player=document.createElement("div");player.className="live-player";
-      const iframe=document.createElement("iframe");
-      iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=0";
-      iframe.title="Maa Annapurna Live Darshan";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen=true;player.append(iframe);box.append(player);
-    }
-    const link=document.createElement("a");link.className="live-watch";link.href=data.url;
-    link.target="_blank";link.rel="noopener noreferrer";link.textContent="Watch on YouTube";box.append(link);
-  },()=>{box.textContent="Live Darshan details could not be loaded. Please try again later.";});
-}
-function loadAll(){loadTempleUpdates();loadLiveDarshan();}
-loadAll();
-setInterval(loadAll,60000);
 
-document.querySelectorAll(".mini-video").forEach(video=>{
-  if(!("IntersectionObserver" in window))return;
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting)video.play().catch(()=>{});else video.pause();
-  }),{threshold:.35});
+/* ===================================
+   LOAD ANNOUNCEMENTS AND PHOTOS
+=================================== */
+
+function loadTempleUpdates() {
+  if (!TEMPLE_API_URL) {
+    showLiveMessage("announcementList", "Website updates are not connected yet.");
+    showLiveMessage("uploadedPhotoList", "Website photos are not connected yet.");
+    return;
+  }
+
+  jsonpRequest(
+    "public=1",
+    "templeUpdatesCallback",
+
+    data => {
+      if (!Array.isArray(data)) {
+        showLiveMessage("announcementList", "Could not read temple updates.");
+        return;
+      }
+
+      renderTempleUpdates(data);
+    },
+
+    () => {
+      showLiveMessage(
+        "announcementList",
+        "Updates could not be loaded. Check Apps Script deployment access."
+      );
+
+      showLiveMessage(
+        "uploadedPhotoList",
+        "Photos could not be loaded. Check Apps Script deployment access."
+      );
+    }
+  );
+}
+
+/* ===================================
+   LIVE DARSHAN PLAYER
+=================================== */
+
+function loadLiveDarshan() {
+  const box = document.getElementById("liveDarshanContent");
+
+  if (!box || !TEMPLE_API_URL) return;
+
+  jsonpRequest(
+    "live=1",
+    "templeLiveCallback",
+
+    data => {
+      box.replaceChildren();
+
+      const enabled =
+        data &&
+        (
+          data.enabled === true ||
+          String(data.enabled).toLowerCase() === "true"
+        );
+
+      if (!enabled || !data.url) {
+        const message = document.createElement("div");
+        message.className = "stream-message";
+
+        const text = document.createElement("div");
+
+        const heading = document.createElement("strong");
+        heading.textContent = "🙏 Live Darshan";
+
+        const detail = document.createElement("span");
+        detail.textContent =
+          "Live Darshan is currently not scheduled. Please visit again.";
+
+        text.append(heading, detail);
+        message.append(text);
+        box.append(message);
+        return;
+      }
+
+      const id = youtubeId(data.url);
+
+      if (!id) {
+        const message = document.createElement("div");
+        message.className = "stream-message";
+        message.textContent =
+          "Invalid YouTube link. Please check your Admin Dashboard.";
+
+        box.append(message);
+        return;
+      }
+
+      const player = document.createElement("div");
+      player.className = "player-frame";
+
+      const iframe = document.createElement("iframe");
+
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(id) + "?rel=0";
+
+      iframe.title =
+        data.title || "Shree Annapurna Mata Mandir Live Darshan";
+
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+
+      player.append(iframe);
+      box.append(player);
+
+      const description = document.createElement("p");
+      description.className = "stream-description";
+
+      const currentStatus =
+        String(data.status || "").toLowerCase();
+
+      if (currentStatus === "live") {
+        description.textContent = "🔴 LIVE NOW • Maa Annapurna Darshan";
+      } else {
+        description.textContent =
+          "🙏 Scheduled Darshan " +
+          (data.date || "") +
+          (data.time ? " • " + data.time : "");
+      }
+
+      box.append(description);
+
+      const link = document.createElement("a");
+      link.className = "stream-watch";
+
+      link.href =
+        "https://www.youtube.com/watch?v=" +
+        encodeURIComponent(id);
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "▶ Watch Live on YouTube";
+
+      box.append(link);
+    },
+
+    () => {
+      box.innerHTML = "";
+
+      const message = document.createElement("div");
+      message.className = "stream-message";
+      message.textContent =
+        "Live Darshan details could not be loaded. Please try again later.";
+
+      box.append(message);
+    }
+  );
+}
+
+/* ===================================
+   WEBSITE START
+=================================== */
+
+function loadAll() {
+  loadTempleUpdates();
+  loadLiveDarshan();
+}
+
+loadRegularYoutube();
+loadAll();
+
+/* Refresh website data every 60 seconds */
+setInterval(loadAll, 60000);
+
+/* ===================================
+   LOCAL VIDEO PERFORMANCE
+=================================== */
+
+document.querySelectorAll(".mini-video").forEach(video => {
+  if (!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, {threshold:0.35});
+
   observer.observe(video);
 });
 </script>
+
 </body>
 </html>
