@@ -340,6 +340,10 @@ section{padding:70px 20px}
   font:bold 13px Arial,sans-serif;
 }
 .stream-watch:hover{background:#5c1b14}
+.volume-row{display:flex;align-items:center;gap:12px;margin-top:16px;font:13px Arial,sans-serif;color:#704638}
+.volume-row[hidden]{display:none}
+.volume-row input{flex:1;min-width:70px;accent-color:#8a2c1f}
+.volume-row span{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
 .stream-message{
   display:grid;
   place-items:center;
@@ -604,44 +608,18 @@ footer span{color:#f3ce7c}
 
       <div id="liveDarshanContent">
         <div class="stream-message">
-          Checking live darshan status...
+          Checking latest darshan video...
         </div>
       </div>
+      <div class="volume-row" id="volumeRow" hidden>
+        <label for="darshanVolume">🔊 Volume</label>
+        <input id="darshanVolume" type="range" min="0" max="100" value="60">
+        <span id="volumeValue">60%</span>
+      </div>
 
     </article>
 
-    <!-- REGULAR YOUTUBE VIDEO PLAYER -->
-    <article class="stream-card">
-      <div class="stream-heading">
-        <h3>Devotional Video</h3>
-        <span class="video-indicator">▶ YOUTUBE</span>
-      </div>
 
-      <div class="player-frame">
-        <iframe
-          id="regularYoutubePlayer"
-          src="https://www.youtube-nocookie.com/embed/6ob6YKKPGWI?rel=0"
-          title="Annapurna Mandir Devotional Video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="lazy">
-        </iframe>
-      </div>
-
-      <p class="stream-description">
-        Watch devotional videos and bhakti moments of Shree Annapurna Mata Mandir.
-      </p>
-
-      <a
-        class="stream-watch"
-        id="regularYoutubeLink"
-        href="https://www.youtube.com/watch?v=6ob6YKKPGWI"
-        target="_blank"
-        rel="noopener noreferrer">
-        ▶ Watch on YouTube
-      </a>
-
-    </article>
 
   </div>
 </div>
@@ -718,17 +696,6 @@ document.getElementById("year").textContent =
 const TEMPLE_API_URL =
 "https://script.google.com/macros/s/AKfycbyTxNJarjGTUPEryPraBt4Fr28v5faM6ezud5nk0ze4f1ChpISnGryGw7UDtdEZxRR5/exec";
 
-/*
-  REGULAR YOUTUBE VIDEO
-
-  This is separate from the Live Darshan URL.
-  Replace this with any normal YouTube video URL
-  whenever you want to change the devotional video.
-*/
-
-const REGULAR_YOUTUBE_URL =
-"https://www.youtube.com/watch?v=6ob6YKKPGWI";
-
 /* ===================================
    YOUTUBE URL CONVERTER
 =================================== */
@@ -777,35 +744,6 @@ function youtubeId(value) {
   } catch (e) {
     return "";
   }
-}
-
-/* ===================================
-   REGULAR YOUTUBE VIDEO
-=================================== */
-
-function loadRegularYoutube() {
-  const id = youtubeId(REGULAR_YOUTUBE_URL);
-
-  const iframe = document.getElementById("regularYoutubePlayer");
-  const link = document.getElementById("regularYoutubeLink");
-
-  if (!iframe || !link) return;
-
-  if (!id) {
-    iframe.removeAttribute("src");
-    link.style.display = "none";
-    return;
-  }
-
-  iframe.src =
-    "https://www.youtube-nocookie.com/embed/" +
-    encodeURIComponent(id) + "?rel=0";
-
-  link.href =
-    "https://www.youtube.com/watch?v=" +
-    encodeURIComponent(id);
-
-  link.style.display = "inline-block";
 }
 
 /* ===================================
@@ -999,120 +937,130 @@ function loadTempleUpdates() {
    LIVE DARSHAN PLAYER
 =================================== */
 
+let darshanPlayer = null;
+let youtubeApiReady = false;
+let pendingVideoId = "";
+let currentVolume = 60;
+
+function setVolume(value) {
+  currentVolume = Math.max(0, Math.min(100, Number(value) || 0));
+  const label = document.getElementById("volumeValue");
+  if (label) label.textContent = currentVolume + "%";
+  if (darshanPlayer && typeof darshanPlayer.setVolume === "function") {
+    if (currentVolume === 0) darshanPlayer.mute();
+    else {
+      darshanPlayer.unMute();
+      darshanPlayer.setVolume(currentVolume);
+    }
+  }
+}
+
+function ensureYouTubeApi() {
+  if (window.YT && window.YT.Player) {
+    youtubeApiReady = true;
+    if (pendingVideoId) createDarshanPlayer(pendingVideoId);
+    return;
+  }
+  if (document.getElementById("youtube-iframe-api")) return;
+  const script = document.createElement("script");
+  script.id = "youtube-iframe-api";
+  script.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(script);
+  const previous = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () {
+    if (typeof previous === "function") previous();
+    youtubeApiReady = true;
+    if (pendingVideoId) createDarshanPlayer(pendingVideoId);
+  };
+}
+
+function createDarshanPlayer(id) {
+  pendingVideoId = id;
+  if (!youtubeApiReady || !window.YT || !window.YT.Player) return;
+  const box = document.getElementById("liveDarshanContent");
+  if (!box) return;
+  box.replaceChildren();
+  const frame = document.createElement("div");
+  frame.className = "player-frame";
+  const target = document.createElement("div");
+  target.id = "darshanYoutubePlayer";
+  frame.append(target);
+  box.append(frame);
+
+  if (darshanPlayer && typeof darshanPlayer.destroy === "function") {
+    try { darshanPlayer.destroy(); } catch (e) {}
+  }
+
+  darshanPlayer = new YT.Player("darshanYoutubePlayer", {
+    videoId: id,
+    playerVars: {
+      autoplay: 1,
+      mute: 1,
+      controls: 0,
+      rel: 0,
+      playsinline: 1,
+      modestbranding: 1
+    },
+    events: {
+      onReady: function (event) {
+        event.target.mute();
+        event.target.setVolume(currentVolume);
+        event.target.playVideo();
+        const row = document.getElementById("volumeRow");
+        if (row) row.hidden = false;
+      }
+    }
+  });
+}
+
 function loadLiveDarshan() {
   const box = document.getElementById("liveDarshanContent");
-
   if (!box || !TEMPLE_API_URL) return;
 
   jsonpRequest(
     "live=1",
     "templeLiveCallback",
-
     data => {
-      box.replaceChildren();
-
-      const enabled =
-        data &&
-        (
-          data.enabled === true ||
-          String(data.enabled).toLowerCase() === "true"
-        );
+      const enabled = data && (
+        data.enabled === true ||
+        String(data.enabled).toLowerCase() === "true"
+      );
 
       if (!enabled || !data.url) {
-        const message = document.createElement("div");
-        message.className = "stream-message";
-
-        const text = document.createElement("div");
-
-        const heading = document.createElement("strong");
-        heading.textContent = "🙏 Live Darshan";
-
-        const detail = document.createElement("span");
-        detail.textContent =
-          "Live Darshan is currently not scheduled. Please visit again.";
-
-        text.append(heading, detail);
-        message.append(text);
-        box.append(message);
+        box.innerHTML = '<div class="stream-message"><div><strong>🙏 Live Darshan</strong>Latest darshan video has not been added yet. Please visit again.</div></div>';
+        const row = document.getElementById("volumeRow");
+        if (row) row.hidden = true;
         return;
       }
 
       const id = youtubeId(data.url);
-
       if (!id) {
-        const message = document.createElement("div");
-        message.className = "stream-message";
-        message.textContent =
-          "Invalid YouTube link. Please check your Admin Dashboard.";
-
-        box.append(message);
+        box.innerHTML = '<div class="stream-message">The YouTube link saved by the admin is not valid. Please check the link.</div>';
         return;
       }
 
-      const player = document.createElement("div");
-      player.className = "player-frame";
+      const heading = document.createElement("p");
+      heading.className = "stream-description";
+      heading.textContent = data.title || "🙏 Shree Annapurna Mata Mandir Darshan";
+      box.replaceChildren(heading);
 
-      const iframe = document.createElement("iframe");
+      pendingVideoId = id;
+      ensureYouTubeApi();
+      if (youtubeApiReady) createDarshanPlayer(id);
 
-      iframe.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        encodeURIComponent(id) + "?rel=0";
-
-      iframe.title =
-        data.title || "Shree Annapurna Mata Mandir Live Darshan";
-
-      iframe.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-      iframe.allowFullscreen = true;
-      iframe.loading = "lazy";
-
-      player.append(iframe);
-      box.append(player);
-
-      const description = document.createElement("p");
-      description.className = "stream-description";
-
-      const currentStatus =
-        String(data.status || "").toLowerCase();
-
-      if (currentStatus === "live") {
-        description.textContent = "🔴 LIVE NOW • Maa Annapurna Darshan";
-      } else {
-        description.textContent =
-          "🙏 Scheduled Darshan " +
-          (data.date || "") +
-          (data.time ? " • " + data.time : "");
-      }
-
-      box.append(description);
-
-      const link = document.createElement("a");
-      link.className = "stream-watch";
-
-      link.href =
-        "https://www.youtube.com/watch?v=" +
-        encodeURIComponent(id);
-
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "▶ Watch Live on YouTube";
-
-      box.append(link);
+      const row = document.getElementById("volumeRow");
+      if (row) row.hidden = false;
     },
-
     () => {
-      box.innerHTML = "";
-
-      const message = document.createElement("div");
-      message.className = "stream-message";
-      message.textContent =
-        "Live Darshan details could not be loaded. Please try again later.";
-
-      box.append(message);
+      box.innerHTML = '<div class="stream-message">Darshan details could not be loaded. Please try again later.</div>';
     }
   );
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+  const slider = document.getElementById("darshanVolume");
+  if (slider) slider.addEventListener("input", event => setVolume(event.target.value));
+});
 
 /* ===================================
    WEBSITE START
@@ -1123,7 +1071,6 @@ function loadAll() {
   loadLiveDarshan();
 }
 
-loadRegularYoutube();
 loadAll();
 
 /* Refresh website data every 60 seconds */
