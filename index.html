@@ -353,6 +353,8 @@ section{padding:70px 20px}
   color:#704638;
   line-height:1.7;
 }
+.youtube-video-item{min-width:0;background:#fffaf0;border:1px solid #ead7b7;border-radius:12px;padding:10px;margin-bottom:12px}.youtube-video-item h4{margin:0 0 9px;color:#74251a;font: bold 15px Arial,sans-serif}.youtube-video-item .player-frame{margin-bottom:8px}.youtube-video-item .stream-watch{margin-top:4px}
+
 .stream-message strong{
   color:#74251a;
   display:block;
@@ -619,7 +621,16 @@ footer span{color:#f3ce7c}
 
     </article>
 
-
+    <!-- ADMIN-MANAGED YOUTUBE VIDEOS -->
+    <article class="stream-card">
+      <div class="stream-heading">
+        <h3>Devotional YouTube Videos</h3>
+        <span class="video-indicator">▶ VIDEOS</span>
+      </div>
+      <div id="youtubeVideosList" class="live-grid">
+        <p class="live-status">Loading YouTube videos…</p>
+      </div>
+    </article>
 
   </div>
 </div>
@@ -694,7 +705,7 @@ document.getElementById("year").textContent =
 =================================== */
 
 const TEMPLE_API_URL =
-"https://script.google.com/macros/s/AKfycbyTxNJarjGTUPEryPraBt4Fr28v5faM6ezud5nk0ze4f1ChpISnGryGw7UDtdEZxRR5/exec";
+"https://script.google.com/macros/s/AKfycbxTN4nEUl8HWgBR8_HYYqRKpgykmBV0ZXmh3m3IHCMHzt0xnL-SEoZ4I7evsoDY8R_I/exec";
 
 /* ===================================
    YOUTUBE URL CONVERTER
@@ -934,6 +945,47 @@ function loadTempleUpdates() {
 }
 
 /* ===================================
+   ADMIN-MANAGED YOUTUBE VIDEOS
+=================================== */
+function loadYoutubeVideos() {
+  const box = document.getElementById("youtubeVideosList");
+  if (!box) return;
+  jsonpRequest("videos=1", "templeVideosCallback", data => {
+    box.replaceChildren();
+    if (!Array.isArray(data) || !data.length) {
+      showLiveMessage("youtubeVideosList", "No devotional videos have been published yet.");
+      return;
+    }
+    data.forEach(item => {
+      const id = youtubeId(item.url);
+      if (!id) return;
+      const card = document.createElement("article");
+      card.className = "youtube-video-item";
+      const title = document.createElement("h4");
+      title.textContent = item.title || "Devotional video";
+      const frame = document.createElement("div");
+      frame.className = "player-frame";
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+      iframe.title = item.title || "Temple devotional video";
+      iframe.loading = "lazy";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      frame.append(iframe);
+      const watch = document.createElement("a");
+      watch.className = "stream-watch";
+      watch.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+      watch.target = "_blank";
+      watch.rel = "noopener noreferrer";
+      watch.textContent = "▶ Watch on YouTube";
+      card.append(title, frame, watch);
+      box.append(card);
+    });
+    if (!box.children.length) showLiveMessage("youtubeVideosList", "No valid YouTube video links are available.");
+  }, () => showLiveMessage("youtubeVideosList", "YouTube videos could not be loaded. Please try again later."));
+}
+
+/* ===================================
    LIVE DARSHAN PLAYER
 =================================== */
 
@@ -1069,6 +1121,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function loadAll() {
   loadTempleUpdates();
   loadLiveDarshan();
+  loadYoutubeVideos();
 }
 
 loadAll();
